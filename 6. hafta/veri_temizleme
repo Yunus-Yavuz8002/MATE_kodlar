@@ -1,0 +1,14 @@
+import pandas as pd
+import numpy as np
+veri={'Musteri': ['Ahmet', 'Ayşe', 'Mehmet', 'Fatma', 'Ali'],
+'Yas': [25, np.nan, 30, 22, np.nan],
+'Harcama': [1200, 850, np.nan, 3000, 1500]}
+df=pd.DataFrame(veri)
+Nan_sayisi=df.isna().sum()
+print(f"Kaç tane NaN var:{Nan_sayisi}")
+yas_mean=df['Yas'].mean()
+df["Yas"]=df["Yas"].fillna(yas_mean)
+harcama_medyan=df['Harcama'].median()
+df["Harcama"]=df["Harcama"].fillna(harcama_medyan)
+print("Temizlenmiş dataframe:")
+print(df)
